@@ -1,4 +1,4 @@
-import React from "react";
+import React, { memo } from "react";
 
 import img1 from "./assets/work1.jpg";
 import img2 from "./assets/work2.jpg";
@@ -10,153 +10,97 @@ import img7 from "./assets/work7.jpg";
 import img8 from "./assets/work8.jpg";
 import img9 from "./assets/work9.jpg";
 
-const bannerImages = [
-  { src: img1, alt: "Work 1" },
-  { src: img2, alt: "Work 2" },
-  { src: img3, alt: "Work 3" },
-  { src: img4, alt: "Work 4" },
-  { src: img5, alt: "Work 5" },
-  { src: img6, alt: "Work 6" },
-  { src: img7, alt: "Work 7" },
-  { src: img8, alt: "Work 8" },
-  { src: img9, alt: "Work 9" },
-];
+const imgs = [img1, img2, img3, img4, img5, img6, img7, img8, img9];
+const revImgs = [...imgs].reverse();
 
-export default function ProjectsSection() {
-  const displayItems = bannerImages.length > 0 ? bannerImages : Array(9).fill({ src: null, alt: "Banner Preview" });
-
+export default memo(function ProjectsSection() {
   return (
-    <section className="projects-scroll-section" id="projects-section">
+    <section className="proj-sec" id="projects-section">
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600;1,700&family=Inter:wght@400;500;600;700;800&display=swap');
-
-        .projects-scroll-section {
+        .proj-sec {
           background: #120e0c;
           padding: 60px 0;
           font-family: 'Inter', sans-serif;
           overflow: hidden;
         }
-
-        .proj-headline-container {
+        .proj-head {
           text-align: center;
-          max-width: 650px; /* Width thori restrict ki hai taake text cleanly 2 lines me aaye */
+          max-width: 650px;
           margin: 0 auto 35px;
           padding: 0 20px;
-        }
-
-        .proj-headline {
           font-size: clamp(1.8rem, 3.2vw, 2.6rem);
           font-weight: 800;
           color: #FFF7E6;
           line-height: 1.3;
           letter-spacing: -0.02em;
         }
-
-        /* Sirf required words par italic apply kiya hai */
-        .proj-headline .cormorant-italic {
+        .proj-head .cormorant-italic {
           font-family: 'Cormorant Garamond', serif;
           font-style: italic;
           font-weight: 700;
           color: #FFEDAD;
         }
-
-        .marquee-wrapper {
-          position: relative;
-          width: 100%;
-          overflow: hidden;
+        .proj-wrap {
           display: flex;
           flex-direction: column;
-          gap: 10px; /* Rows ka gap mazeed kam kiya */
+          gap: 10px;
+          overflow: hidden;
         }
-
-        .marquee-track {
+        .proj-track {
           display: flex;
-          gap: 10px; /* Cards ke darmiyan gap kam kiya */
+          gap: 10px;
           width: max-content;
-          will-change: transform;
-          animation: scrollMarquee 45s linear infinite;
+          animation: projMove 45s linear infinite;
         }
-
-        .marquee-track.reverse {
-          animation: scrollMarqueeReverse 45s linear infinite;
+        .proj-track.rev {
+          animation-direction: reverse;
         }
-
-        /* Hover karne par sirf wahi row rukegi, dusri nahi */
-        .marquee-track:hover {
+        .proj-track:hover {
           animation-play-state: paused;
         }
-
-        .banner-img-item {
+        .proj-card {
           width: 280px;
           flex-shrink: 0;
           border-radius: 8px;
           overflow: hidden;
-          transform: translateZ(0);
         }
-
-        .banner-img-item img {
+        .proj-card img {
           width: 100%;
           height: auto;
           display: block;
           object-fit: contain;
-          pointer-events: none;
         }
-
-        @keyframes scrollMarquee {
-          0% { transform: translate3d(0, 0, 0); }
-          100% { transform: translate3d(-50%, 0, 0); }
+        @keyframes projMove {
+          from { transform: translateX(0); }
+          to { transform: translateX(-50%); }
         }
-
-        @keyframes scrollMarqueeReverse {
-          0% { transform: translate3d(-50%, 0, 0); }
-          100% { transform: translate3d(0, 0, 0); }
-        }
-
         @media (max-width: 768px) {
-          .banner-img-item {
-            width: 220px;
-          }
+          .proj-card { width: 220px; }
         }
       `}</style>
 
-      {/* Headline configured to split cleanly into 2 lines */}
-      <div className="proj-headline-container">
-        <h2 className="proj-headline">
-          You see your <span className="cormorant-italic">new banner</span> and <br />
-          <span className="cormorant-italic">headline</span> before you pay.
-        </h2>
-      </div>
+      <h2 className="proj-head">
+        You see your <span className="cormorant-italic">new banner</span> and <br />
+        <span className="cormorant-italic">headline</span> before you pay.
+      </h2>
 
-      {/* Optimized Infinite Scrolling Images */}
-      <div className="marquee-wrapper">
-        {/* Row 1 */}
-        <div className="marquee-track">
-          {displayItems.map((item, i) => (
-            <div key={`row1-${i}`} className="banner-img-item">
-              <img src={item.src} alt={item.alt} loading="lazy" />
-            </div>
-          ))}
-          {displayItems.map((item, i) => (
-            <div key={`row1-dup-${i}`} className="banner-img-item">
-              <img src={item.src} alt={item.alt} loading="lazy" />
+      <div className="proj-wrap">
+        <div className="proj-track">
+          {[...imgs, ...imgs].map((src, i) => (
+            <div key={i} className="proj-card">
+              <img src={src} alt={`Work ${(i % 9) + 1}`} />
             </div>
           ))}
         </div>
 
-        {/* Row 2 (Reverse) */}
-        <div className="marquee-track reverse">
-          {displayItems.slice().reverse().map((item, i) => (
-            <div key={`row2-${i}`} className="banner-img-item">
-              <img src={item.src} alt={item.alt} loading="lazy" />
-            </div>
-          ))}
-          {displayItems.slice().reverse().map((item, i) => (
-            <div key={`row2-dup-${i}`} className="banner-img-item">
-              <img src={item.src} alt={item.alt} loading="lazy" />
+        <div className="proj-track rev">
+          {[...revImgs, ...revImgs].map((src, i) => (
+            <div key={i} className="proj-card">
+              <img src={src} alt={`Work ${9 - (i % 9)}`} />
             </div>
           ))}
         </div>
       </div>
     </section>
   );
-}
+});
