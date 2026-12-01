@@ -352,7 +352,7 @@ export default memo(function PricingSection() {
                   Start Presence Pro, $599 →
                 </a>
                 <p className="payment-terms">
-                  You post, I never need your login. 50% to start, 50% on day 30.
+                  50% to start, 50% on day 30.
                 </p>
               </div>
             </div>

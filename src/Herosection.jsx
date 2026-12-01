@@ -17,12 +17,12 @@ import netapp from "./assets/netapp.png";
 const clientAvatars = [client1, client2, client3, client4, client5, client6];
 
 const topBrands = [
-  { name: "CISCO", logo: cisco, h: 24, w: 96, scale: 1 },
-  { name: "FORBES", logo: forbes, h: 22, w: 100, scale: 1 },
-  { name: "DROPBOX", logo: dropbox, h: 42, w: 170, scale: 1.55 },
-  { name: "SPLUNK", logo: splunk, h: 24, w: 106, scale: 1 },
-  { name: "NETAPP", logo: netapp, h: 34, w: 135, scale: 1.12 },
-  { name: "MICHELIN", logo: null, h: 24, w: 110, scale: 1 },
+  { name: "CISCO", logo: cisco, h: 20, w: 88, scale: 1 },
+  { name: "FORBES", logo: forbes, h: 18, w: 92, scale: 1 },
+  { name: "DROPBOX", logo: dropbox, h: 32, w: 136, scale: 1.3 },
+  { name: "SPLUNK", logo: splunk, h: 20, w: 96, scale: 1 },
+  { name: "NETAPP", logo: netapp, h: 26, w: 112, scale: 1.05 },
+  { name: "MICHELIN", logo: null, h: 20, w: 100, scale: 1 },
 ];
 
 const flags = [
@@ -36,8 +36,14 @@ const flags = [
 
 const CALENDLY = "https://calendly.com/ummekashafofficial/new-meeting";
 
-function scrollToId(id) {
-  document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+function scrollToId(e, id) {
+  if (e) e.preventDefault();
+  const el = document.getElementById(id);
+  if (el) {
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+  } else {
+    window.location.hash = `#${id}`;
+  }
 }
 
 export default memo(function HeroSection() {
@@ -78,7 +84,7 @@ export default memo(function HeroSection() {
         }
 
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-        html { scroll-behavior: smooth; }
+        html { scroll-behavior: smooth; font-size: 15px; }
         html, body {
           font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
           background: var(--espresso);
@@ -97,10 +103,11 @@ export default memo(function HeroSection() {
         .nav {
           position: fixed; top: 0; left: 0; right: 0; z-index: 999;
           display: flex; justify-content: center; align-items: center;
-          padding: 12px 24px; gap: 12px; max-width: 100vw;
+          padding: 10px 20px; gap: 10px; max-width: 100vw;
+          transition: background-color 0.2s ease, padding 0.2s ease;
         }
         .nav.scrolled {
-          background: #1C110E;
+          background: rgba(28, 17, 14, 0.96);
           box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
           padding: 8px 16px;
         }
@@ -108,106 +115,109 @@ export default memo(function HeroSection() {
           display: flex; align-items: center;
           background: #26170F;
           border: 1px solid rgba(255, 237, 173, 0.25);
-          border-radius: 999px; padding: 8px 20px; gap: 16px;
+          border-radius: 999px; padding: 6px 18px; gap: 16px;
         }
         .nav-links a {
-          color: var(--cream); font-size: 0.82rem; font-weight: 600;
+          color: var(--cream); font-size: 0.8rem; font-weight: 600;
           white-space: nowrap; cursor: pointer; text-decoration: none;
         }
         .nav-links a:hover { color: var(--butter-yellow); }
         .nav-cta {
           display: inline-flex; align-items: center; gap: 8px;
           background: var(--butter-yellow); color: var(--espresso);
-          border-radius: 999px; padding: 6px 16px 6px 6px;
-          font-size: 0.8rem; font-weight: 800; text-decoration: none;
+          border-radius: 999px; padding: 5px 14px 5px 5px;
+          font-size: 0.78rem; font-weight: 800; text-decoration: none;
           white-space: nowrap; flex-shrink: 0;
         }
         .nav-avatar {
-          width: 26px; height: 26px; border-radius: 50%;
+          width: 24px; height: 24px; border-radius: 50%;
           object-fit: cover; border: 1.5px solid var(--espresso);
         }
-        .page-top-spacer { height: 75px; }
+        .page-top-spacer { height: 64px; }
 
         /* HERO */
         .hero-outer {
-          position: relative; margin: 0 12px; min-height: 530px;
-          border: 1px solid rgba(255, 237, 173, 0.22); border-radius: 24px;
+          position: relative; max-width: 1140px; margin: 0 auto; min-height: 440px;
+          border: 1px solid rgba(255, 237, 173, 0.22); border-radius: 20px;
           overflow: hidden; display: flex; align-items: center; justify-content: center;
           background: linear-gradient(180deg, var(--espresso-2), var(--espresso));
         }
         .hero-center {
           position: relative; z-index: 5; text-align: center;
-          max-width: 740px; width: 100%; padding: 44px 16px;
+          max-width: 660px; width: 100%; padding: 34px 18px;
           display: flex; flex-direction: column; align-items: center;
         }
         .social-proof {
           display: flex; align-items: center; justify-content: center;
-          gap: 10px; margin-bottom: 22px;
+          gap: 10px; margin-bottom: 16px;
         }
         .avatar-stack { display: flex; align-items: center; }
         .avatar-stack img {
-          width: 34px; height: 34px; border-radius: 50%;
-          border: 2px solid var(--butter-yellow); margin-left: -10px; object-fit: cover;
+          width: 30px; height: 30px; border-radius: 50%;
+          border: 2px solid var(--butter-yellow); margin-left: -8px; object-fit: cover;
         }
         .avatar-stack img:first-child { margin-left: 0; }
         .proof-label { font-size: 0.78rem; color: var(--columbia-blue); font-weight: 600; }
 
         .hero-headline {
-          font-size: clamp(2rem, 4.4vw, 3.4rem);
-          font-weight: 800; line-height: 1.14; letter-spacing: -0.02em;
-          color: var(--cream); margin-bottom: 16px;
+          font-size: clamp(1.75rem, 3vw, 2.5rem);
+          font-weight: 800; line-height: 1.15; letter-spacing: -0.02em;
+          color: var(--cream); margin-bottom: 12px;
         }
         .hero-subdescription {
-          font-size: clamp(0.95rem, 1.8vw, 1.08rem);
-          color: var(--columbia-blue); line-height: 1.65;
-          margin-bottom: 24px; max-width: 620px;
+          font-size: clamp(0.9rem, 1.3vw, 0.98rem);
+          color: var(--columbia-blue); line-height: 1.6;
+          margin-bottom: 18px; max-width: 560px;
         }
 
         .flags-row {
           display: flex; align-items: center; justify-content: center;
-          gap: 10px; margin-bottom: 26px; flex-wrap: wrap;
+          gap: 10px; margin-bottom: 20px; flex-wrap: wrap;
         }
-        .flag-item { display: flex; flex-direction: column; align-items: center; gap: 2px; }
-        .flag-img { width: 30px; height: 18px; border-radius: 2px; object-fit: cover; display: block; }
-        .flag-name { font-size: 0.48rem; color: var(--columbia-blue); font-weight: 700; }
+        .flag-item { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+        .flag-img { width: 26px; height: 16px; border-radius: 2px; object-fit: cover; display: block; }
+        .flag-name { font-size: 0.56rem; color: var(--columbia-blue); font-weight: 700; }
 
-        .cta-container { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+        .cta-container { display: flex; flex-direction: column; align-items: center; gap: 8px; }
         .hero-cta {
-          display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+          display: inline-flex; align-items: center; justify-content: center; gap: 10px;
           background: var(--butter-yellow); color: var(--espresso);
-          border-radius: 999px; padding: 13px 14px 13px 30px;
-          font-size: 0.98rem; font-weight: 800; text-decoration: none;
+          border-radius: 999px; padding: 10px 12px 10px 24px;
+          font-size: 0.9rem; font-weight: 800; text-decoration: none;
           border: none; cursor: pointer; font-family: inherit;
+          transition: transform 0.15s ease, background-color 0.15s ease;
         }
+        .hero-cta:hover { transform: translateY(-1px); background: #FFFDF2; }
         .arrow-circle {
-          width: 32px; height: 32px; background: var(--cherry-red);
+          width: 26px; height: 26px; background: var(--cherry-red);
           border-radius: 50%; display: flex; align-items: center; justify-content: center;
         }
         .arrow-circle svg {
-          width: 14px; height: 14px; stroke: var(--butter-yellow);
+          width: 12px; height: 12px; stroke: var(--butter-yellow);
           fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round;
         }
         .secondary-link {
           background: none; border: none; font-family: inherit;
-          color: var(--columbia-blue); font-size: 0.84rem; font-weight: 600;
+          color: var(--columbia-blue); font-size: 0.82rem; font-weight: 600;
           text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
         }
+        .secondary-link:hover { color: var(--butter-yellow); }
 
         /* STATIC LOGOS - BALANCED SIZE & WHITE */
         .logos-section { background: var(--espresso); }
         .logos-caption {
           text-align: center; font-size: 0.76rem; color: var(--columbia-blue);
-          font-weight: 600; padding: 22px 20px 16px;
+          font-weight: 600; padding: 18px 20px 12px;
           border-top: 1px solid rgba(255, 237, 173, 0.15);
         }
         .brands-row {
           display: flex; align-items: center; justify-content: center;
-          flex-wrap: wrap; gap: 20px 48px; padding: 6px 24px 32px;
-          max-width: 1000px; margin: 0 auto;
+          flex-wrap: wrap; gap: 16px 40px; padding: 4px 24px 26px;
+          max-width: 960px; margin: 0 auto;
         }
         .brand-item {
           display: inline-flex; align-items: center; justify-content: center;
-          min-width: 84px; height: 38px;
+          min-width: 76px; height: 32px;
         }
         .brand-item img {
           object-fit: contain;
@@ -216,37 +226,37 @@ export default memo(function HeroSection() {
           display: block;
         }
         .brand-text {
-          font-size: 1rem;
+          font-size: 0.92rem;
           font-weight: 800;
           letter-spacing: 0.08em;
           color: #FFFFFF;
           opacity: 0.92;
-          line-height: 24px;
+          line-height: 20px;
           white-space: nowrap;
         }
 
         @media (max-width: 820px) {
-          .hero-center { max-width: 100%; padding: 32px 14px; }
-          .hero-outer { min-height: 380px; }
+          .hero-center { max-width: 100%; padding: 28px 14px; }
+          .hero-outer { margin: 0 10px; min-height: 360px; }
           .nav { flex-wrap: wrap; padding: 8px 12px; justify-content: space-between; }
           .nav-links {
             order: 2; width: 100%; overflow-x: auto; justify-content: flex-start;
             padding: 6px 12px; gap: 12px; margin-top: 4px;
           }
           .nav-links::-webkit-scrollbar { display: none; }
-          .nav-cta { order: 1; padding: 5px 12px 5px 5px; font-size: 0.75rem; }
-          .page-top-spacer { height: 100px; }
-          .brands-row { gap: 18px 28px; }
+          .nav-cta { order: 1; padding: 5px 12px 5px 5px; font-size: 0.74rem; }
+          .page-top-spacer { height: 92px; }
+          .brands-row { gap: 14px 24px; }
         }
       `}</style>
 
       <nav className={`nav ${navScrolled ? "scrolled" : ""}`}>
         <div className="nav-links">
-          <a onClick={() => scrollToId("quiz-section")}>Gap quiz</a>
-          <a onClick={() => scrollToId("projects-section")}>Proof</a>
-          <a onClick={() => scrollToId("packages-section")}>Presence Pro</a>
-          <a onClick={() => scrollToId("testimonials-section")}>Reviews</a>
-          <a onClick={() => scrollToId("faqs-section")}>FAQ</a>
+          <a href="#quiz-section" onClick={(e) => scrollToId(e, "quiz-section")}>Gap quiz</a>
+          <a href="#projects-section" onClick={(e) => scrollToId(e, "projects-section")}>Proof</a>
+          <a href="#packages-section" onClick={(e) => scrollToId(e, "packages-section")}>Presence Pro</a>
+          <a href="#testimonials-section" onClick={(e) => scrollToId(e, "testimonials-section")}>Reviews</a>
+          <a href="#faqs-section" onClick={(e) => scrollToId(e, "faqs-section")}>FAQ</a>
         </div>
         <a href={CALENDLY} target="_blank" rel="noopener noreferrer" className="nav-cta">
           <img src={newkashafImg} alt="Umme Kashaf" className="nav-avatar" />
@@ -261,7 +271,7 @@ export default memo(function HeroSection() {
           <div className="social-proof">
             <div className="avatar-stack">
               {clientAvatars.map((src, i) => (
-                <img key={i} src={src} alt="Client" width="34" height="34" />
+                <img key={i} src={src} alt="Client" width="30" height="30" />
               ))}
             </div>
             <div className="proof-label">Trusted by 70+ clients Worldwide</div>
@@ -283,8 +293,8 @@ export default memo(function HeroSection() {
                   src={`https://flagcdn.com/w80/${f.code}.png`}
                   alt={f.name}
                   title={f.name}
-                  width="30"
-                  height="18"
+                  width="26"
+                  height="16"
                 />
                 <span className="flag-name">{f.name}</span>
               </div>
@@ -292,7 +302,11 @@ export default memo(function HeroSection() {
           </div>
 
           <div className="cta-container">
-            <a href={CALENDLY} target="_blank" rel="noopener noreferrer" className="hero-cta">
+            <a
+              href="#packages-section"
+              onClick={(e) => scrollToId(e, "packages-section")}
+              className="hero-cta"
+            >
               Get your 60-day Presence Pro
               <span className="arrow-circle" aria-hidden="true">
                 <svg viewBox="0 0 24 24">
@@ -301,7 +315,11 @@ export default memo(function HeroSection() {
                 </svg>
               </span>
             </a>
-            <button className="secondary-link" onClick={() => scrollToId("quiz-section")}>
+            <button
+              type="button"
+              className="secondary-link"
+              onClick={(e) => scrollToId(e, "quiz-section")}
+            >
               Not ready? Take the free Gap Check quiz.
             </button>
           </div>

@@ -1,0 +1,13 @@
+/* Global balanced scale at 100% browser zoom (desktop) */
+@media (min-width: 901px) {
+  html {
+    font-size: 13.5px; /* 12.5px se 14px ke darmiyan adjust kar sakti hain */
+  }
+}
+
+/* Mobile par text readability barqarar rakhein */
+@media (min-width: 901px) {
+  #root {
+    zoom: 0.85; /* 0.75 se 0.9 ke darmiyan try kar sakti hain */
+  }
+}
