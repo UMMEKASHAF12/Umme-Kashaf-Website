@@ -289,7 +289,7 @@ export default memo(function PricingSection() {
                 <div className="plan-price-wrap">
                   <div className="price-row">
                     <del className="old-price">$299</del>
-                    <div className="plan-price">$150</div>
+                    <div className="plan-price">$199</div>
                   </div>
                 </div>
               </div>
