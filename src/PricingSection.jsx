@@ -310,7 +310,7 @@ export default memo(function PricingSection() {
                   rel="noopener noreferrer"
                   className="pricing-cta"
                 >
-                  Get Presence Start, $150 →
+                  Get Presence Start, $199 →
                 </a>
                 <p className="payment-terms">
                   From a short intake form. Delivered in 2 days after I get your details. 3 revision rounds.
