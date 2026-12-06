@@ -5,6 +5,7 @@ import ProjectsSection from "./ProjectsSection";
 import HowItWorksSection from "./HowItWorksSection";
 import WhatYouGetSection from "./WhatYouGetSection";
 import BeforeAfterSection from "./Beforeaftersection";
+import ReviewsSection from "./ReviewsSection";
 import Quiz from "./Quiz"
 import GapCheckFormSection from "./GapCheckFormSection";
 import Meet from "./Meet";
@@ -22,6 +23,7 @@ export default function App() {
       <HowItWorksSection />
       <WhatYouGetSection />
       <BeforeAfterSection />
+      <ReviewsSection />
       <Quiz />
       <Meet />
       <PricingSection />
