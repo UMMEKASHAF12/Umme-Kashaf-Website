@@ -40,6 +40,48 @@ const reviews = [
     avatar: imamaImg,
     text: "Working with Umme Kashaf was a wonderful experience. Her creativity, professionalism, and strong understanding of visual storytelling truly stand out. She knows how to turn ideas into impactful designs that help personal brands and businesses attract attention and connect with their audience effectively.",
   },
+  {
+    id: 6,
+    name: "Irene Bonjeh Azong-Wara",
+    role: "Communications strategist · Corporates, NGOs & INGOs",
+    avatar: null,
+    text: "I recently had the pleasure of working with this young lady on a collaboration, and I must say, I was genuinely impressed. She is passionate about design, but what stood out to me even more was how clear and intentional she was about what she wanted to achieve. …",
+  },
+  {
+    id: 7,
+    name: "Kashif Nazir",
+    role: "Link building for SaaS & e-commerce brands",
+    avatar: null,
+    text: "I recently worked with Umme on revamping my LinkedIn profile, and she did an excellent job. She completely refreshed my profile, including the profile picture, banner, and Featured section cards. What I appreciated most was how she made everything feel consistent and aligned with my personal brand instead of simply making it “look good.” …",
+  },
+  {
+    id: 8,
+    name: "Faisal Arshad",
+    role: "Senior Flutter Engineer · Mobile apps for startups",
+    avatar: null,
+    text: "I highly recommend UMME KASHAF to anyone looking to strengthen their LinkedIn presence and personal brand. Even though we had never worked together before, she took the time to review my LinkedIn profile, portfolio, and overall online presence from a client’s perspective. Instead of giving generic advice, she prepared a detailed audit with practical, personalized recommendations that highlighted gaps in my positioning, messaging, and first impression. …",
+  },
+  {
+    id: 9,
+    name: "Hera Iqram",
+    role: "Front-end Developer · Trainer at SMIT",
+    avatar: null,
+    text: "I highly recommend Kashaf for designing. She is incredibly passionate about her work, patient throughout the process, and delivers top-notch quality. If you need a professional design, she is the one to go to!",
+  },
+  {
+    id: 10,
+    name: "Syed Qirat Khalil",
+    role: "Full-Stack MERN Developer",
+    avatar: null,
+    text: "UMME KASHAF did an amazing job transforming my LinkedIn banner into a professional and impactful personal brand identity. Her creativity and understanding of visual storytelling are impressive. Highly recommended!",
+  },
+  {
+    id: 11,
+    name: "Abiha Sheikhani",
+    role: "MERN Stack Developer · AI Video Creator",
+    avatar: null,
+    text: "I highly recommend Umme Kashaf for her excellent work on my LinkedIn profile. She has a great understanding of personal branding and presents skills and experience in a clear, professional way. If you want to strengthen your LinkedIn presence, Kashaf is someone you can trust.",
+  },
 ];
 
 export default function ReviewsSection() {
@@ -56,6 +98,7 @@ export default function ReviewsSection() {
         .rv-card { background: #2A1A17; border: 1.5px solid rgba(142,24,37,0.4); border-radius: 16px; padding: 22px; box-shadow: 0 8px 25px rgba(0,0,0,0.3); display: flex; flex-direction: column; gap: 14px; }
         .rv-author { display: flex; align-items: center; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid rgba(200,217,236,0.12); }
         .rv-avatar { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; flex-shrink: 0; border: 1.5px solid rgba(255,237,173,0.35); }
+        .rv-initial { display: inline-flex; align-items: center; justify-content: center; background: #3A2420; color: var(--butter-yellow, #FFEDAD); font-weight: 800; font-size: 1.05rem; }
         .rv-name { display: block; color: var(--cream, #FFF7E6); font-size: 0.95rem; font-weight: 800; }
         .rv-role { display: block; color: var(--butter-yellow, #FFEDAD); font-size: 0.72rem; font-weight: 700; margin-top: 2px; }
         .rv-text { color: var(--columbia-blue, #C8D9EC); font-size: 0.88rem; line-height: 1.6; font-style: italic; margin: 0; }
@@ -65,15 +108,19 @@ export default function ReviewsSection() {
 
       <div className="rv-header">
         <span className="rv-tag">Reviews</span>
-        <h2>What clients <span>say</span></h2>
-        <p>Words from people whose profiles I rebuilt. 14 recommendations are also on my LinkedIn profile.</p>
+        <h2>What people <span>say</span></h2>
+        <p>Recommendations from people I have worked with. 14 are also on my LinkedIn profile.</p>
       </div>
 
       <div className="rv-grid">
         {reviews.map((r) => (
           <div className="rv-card" key={r.id}>
             <div className="rv-author">
-              <img src={r.avatar} alt={r.name} className="rv-avatar" loading="lazy" />
+              {r.avatar ? (
+                <img src={r.avatar} alt={r.name} className="rv-avatar" loading="lazy" />
+              ) : (
+                <span className="rv-avatar rv-initial" aria-hidden="true">{r.name.charAt(0)}</span>
+              )}
               <div>
                 <span className="rv-name">{r.name}</span>
                 <span className="rv-role">{r.role}</span>
