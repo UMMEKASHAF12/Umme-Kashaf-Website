@@ -61,24 +61,6 @@ export default memo(function HeroSection() {
   }, []);
 
   useEffect(() => {
-    const id = window.location.hash.slice(1);
-    if (!id) return;
-    let tries = 0;
-    const timer = setInterval(() => {
-      const el = document.getElementById(id);
-      tries += 1;
-      if (el || tries > 25) {
-        clearInterval(timer);
-        if (el) {
-          el.scrollIntoView({ block: "start" });
-          setTimeout(() => el.scrollIntoView({ block: "start" }), 700);
-        }
-      }
-    }, 150);
-    return () => clearInterval(timer);
-  }, []);
-
-  useEffect(() => {
     const onScroll = () => {
       const next = window.scrollY > 40;
       setNavScrolled((prev) => (prev === next ? prev : next));
@@ -117,7 +99,6 @@ export default memo(function HeroSection() {
           color: var(--butter-yellow);
         }
 
-        section[id] { scroll-margin-top: 72px; }
         /* NAV */
         .nav {
           position: fixed; top: 0; left: 0; right: 0; z-index: 999;
@@ -152,18 +133,19 @@ export default memo(function HeroSection() {
           width: 24px; height: 24px; border-radius: 50%;
           object-fit: cover; border: 1.5px solid var(--espresso);
         }
-        .page-top-spacer { height: 64px; }
+        .page-top-spacer { height: 0; }
 
         /* HERO */
         .hero-outer {
-          position: relative; max-width: 1140px; margin: 0 auto; min-height: 440px;
-          border: 1px solid rgba(255, 237, 173, 0.22); border-radius: 20px;
+          position: relative; width: 100%; box-sizing: border-box;
+          min-height: clamp(460px, 72vh, 700px); padding-top: 64px;
+          border: none; border-radius: 0;
           overflow: hidden; display: flex; align-items: center; justify-content: center;
           background: linear-gradient(180deg, var(--espresso-2), var(--espresso));
         }
         .hero-center {
           position: relative; z-index: 5; text-align: center;
-          max-width: 660px; width: 100%; padding: 34px 18px;
+          max-width: 760px; width: 100%; padding: 34px 20px;
           display: flex; flex-direction: column; align-items: center;
         }
         .social-proof {
@@ -179,7 +161,7 @@ export default memo(function HeroSection() {
         .proof-label { font-size: 0.78rem; color: var(--columbia-blue); font-weight: 600; }
 
         .hero-headline {
-          font-size: clamp(1.75rem, 3vw, 2.5rem);
+          font-size: clamp(1.75rem, 3.6vw, 3rem);
           font-weight: 800; line-height: 1.15; letter-spacing: -0.02em;
           color: var(--cream); margin-bottom: 12px;
         }
@@ -256,7 +238,7 @@ export default memo(function HeroSection() {
 
         @media (max-width: 820px) {
           .hero-center { max-width: 100%; padding: 28px 14px; }
-          .hero-outer { margin: 0 10px; min-height: 360px; }
+          .hero-outer { min-height: 420px; padding-top: 92px; }
           .nav { flex-wrap: wrap; padding: 8px 12px; justify-content: space-between; }
           .nav-links {
             order: 2; width: 100%; overflow-x: auto; justify-content: flex-start;
@@ -264,18 +246,17 @@ export default memo(function HeroSection() {
           }
           .nav-links::-webkit-scrollbar { display: none; }
           .nav-cta { order: 1; padding: 5px 12px 5px 5px; font-size: 0.74rem; }
-          .page-top-spacer { height: 92px; }
+          .page-top-spacer { height: 0; }
           .brands-row { gap: 14px 24px; }
         }
       `}</style>
 
       <nav className={`nav ${navScrolled ? "scrolled" : ""}`}>
         <div className="nav-links">
+          <a href="#quiz-section" onClick={(e) => scrollToId(e, "quiz-section")}>Gap quiz</a>
           <a href="#projects-section" onClick={(e) => scrollToId(e, "projects-section")}>Proof</a>
-          <a href="#testimonials-section" onClick={(e) => scrollToId(e, "testimonials-section")}>Reviews</a>
-          <a href="#stranger-test-quiz" onClick={(e) => scrollToId(e, "stranger-test-quiz")}>Gap quiz</a>
           <a href="#packages-section" onClick={(e) => scrollToId(e, "packages-section")}>Presence Pro</a>
-          <a href="#final-section" onClick={(e) => scrollToId(e, "final-section")}>Free Gap Check</a>
+          <a href="#testimonials-section" onClick={(e) => scrollToId(e, "testimonials-section")}>Reviews</a>
           <a href="#faqs-section" onClick={(e) => scrollToId(e, "faqs-section")}>FAQ</a>
         </div>
         <a href={CALENDLY} target="_blank" rel="noopener noreferrer" className="nav-cta">
@@ -338,7 +319,7 @@ export default memo(function HeroSection() {
             <button
               type="button"
               className="secondary-link"
-              onClick={(e) => scrollToId(e, "stranger-test-quiz")}
+              onClick={(e) => scrollToId(e, "quiz-section")}
             >
               Not ready? Take the free Gap Check quiz.
             </button>
