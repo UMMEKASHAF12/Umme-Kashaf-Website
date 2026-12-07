@@ -3,6 +3,9 @@ import React, { useState, memo } from "react";
 // Apna Google Apps Script Web App URL yahan paste karein
 const SCRIPT_URL = "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL";
 
+// Public link to the free 30-Day Post Plan. Leave empty to hide the button.
+const PLAN_URL = "";
+
 export default memo(function GapCheckFormSection() {
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -189,6 +192,96 @@ export default memo(function GapCheckFormSection() {
           font-weight: 700;
         }
 
+        .gc-leaks {
+          text-align: left;
+          background: rgba(42, 26, 23, 0.7);
+          border: 1px dashed rgba(255, 237, 173, 0.3);
+          border-radius: 16px;
+          padding: 20px 22px;
+          margin-bottom: 26px;
+        }
+        .gc-leaks-title {
+          font-size: 0.8rem;
+          font-weight: 800;
+          letter-spacing: 0.08em;
+          text-transform: uppercase;
+          color: var(--butter-yellow, #FFEDAD);
+          margin: 0 0 12px;
+        }
+        .gc-leaks ul {
+          list-style: none;
+          margin: 0 0 12px;
+          padding: 0;
+          display: flex;
+          flex-direction: column;
+          gap: 9px;
+        }
+        .gc-leaks li {
+          position: relative;
+          padding-left: 26px;
+          color: #FFF7E6;
+          font-size: 0.95rem;
+          line-height: 1.45;
+        }
+        .gc-leaks li::before {
+          content: "\\2715";
+          position: absolute;
+          left: 0;
+          top: 0;
+          color: #ff8a8a;
+          font-weight: 800;
+        }
+        .gc-leaks-close {
+          margin: 0;
+          font-size: 0.9rem;
+          color: #E3EEF9;
+          line-height: 1.5;
+        }
+        .gc-plan {
+          margin-top: 22px;
+          text-align: center;
+          background: rgba(255, 237, 173, 0.07);
+          border: 1.5px solid rgba(255, 237, 173, 0.25);
+          border-radius: 18px;
+          padding: 22px 20px;
+        }
+        .gc-plan h3 {
+          margin: 0 0 8px;
+          font-size: 1.15rem;
+          font-weight: 800;
+          color: var(--butter-yellow, #FFEDAD);
+        }
+        .gc-plan p {
+          margin: 0 0 14px;
+          font-size: 0.95rem;
+          line-height: 1.55;
+          color: #E3EEF9;
+        }
+        .gc-plan-btn {
+          display: inline-block;
+          background: transparent;
+          color: var(--butter-yellow, #FFEDAD);
+          border: 1.5px solid var(--butter-yellow, #FFEDAD);
+          border-radius: 999px;
+          padding: 12px 22px;
+          font-weight: 800;
+          font-size: 0.95rem;
+          text-decoration: none;
+        }
+        .gc-plan-btn:hover {
+          background: rgba(255, 237, 173, 0.12);
+        }
+        .success-box .gc-plan {
+          margin-top: 18px;
+        }
+        .success-box small {
+          display: block;
+          margin-top: 10px;
+          font-weight: 500;
+          font-size: 0.9rem;
+          color: #E3EEF9;
+        }
+
         @media (max-width: 600px) {
           .gc-section {
             padding: 60px 16px;
@@ -222,11 +315,29 @@ export default memo(function GapCheckFormSection() {
 
       <section className="gc-section" id="final-section">
         <div className="gc-container">
-          <span className="gc-tag">Free Audit</span>
-          <h2 className="gc-title">Not ready yet?</h2>
+          <span className="gc-tag">Free Profile Gap Check</span>
+          <h2 className="gc-title">Is your profile working as hard as you are?</h2>
           <p className="gc-subtitle">
-            Send me your profile. Get a free Gap Check: your biggest profile leak plus 2 quick fixes.
+            You spent years becoming good at what you do. A stranger decides in a few
+            seconds whether to believe it. Send me your profile and I will show you
+            where it quietly loses people.
           </p>
+
+          <div className="gc-leaks">
+            <p className="gc-leaks-title">Where profiles often lose people</p>
+            <ul>
+              <li>The banner shows how it looks, not who you help</li>
+              <li>The headline reads like a line from a CV</li>
+              <li>The About starts with you, not with the reader's problem</li>
+              <li>The Featured section has no proof</li>
+              <li>Nothing tells a visitor what to do next</li>
+            </ul>
+            <p className="gc-leaks-close">
+              I will tell you which of these costs you the most, and the 2 quick fixes
+              to start with. The hard part is not the fix. It is seeing your profile for
+              the first time the way a stranger sees it.
+            </p>
+          </div>
 
           <div className="gc-form-box">
             {!submitted ? (
@@ -258,7 +369,7 @@ export default memo(function GapCheckFormSection() {
                     onChange={handleChange}
                   />
                   <span className="field-hint">
-                    I’ll email your Gap Check. No spam. Unsubscribe anytime.
+                    I will only use this to send your Gap Check.
                   </span>
                 </div>
 
@@ -311,7 +422,7 @@ export default memo(function GapCheckFormSection() {
 
                 <div className="gc-notes">
                   <p className="gc-note">
-                    Free. I check 3 a week you’ll get yours within 48 hours.
+                    Free. You will get yours within 48 hours.
                   </p>
                   <p className="gc-note-muted">
                     I only look at your public profile. I never need your login.
@@ -320,10 +431,36 @@ export default memo(function GapCheckFormSection() {
               </form>
             ) : (
               <div className="success-box">
-                Got it. I’ll send your Gap Check within 48 hours. Check your inbox.
+                Got it. I will send your Gap Check within 48 hours. Check your inbox.
+                {PLAN_URL && (
+                  <>
+                    <small>
+                      While you wait, use the free 30-Day Post Plan so you do not face a
+                      blank screen this week.
+                    </small>
+                    <div className="gc-plan">
+                      <a className="gc-plan-btn" href={PLAN_URL} target="_blank" rel="noopener noreferrer">
+                        Get the free 30-Day Post Plan
+                      </a>
+                    </div>
+                  </>
+                )}
               </div>
             )}
           </div>
+
+          {!submitted && PLAN_URL && (
+            <div className="gc-plan">
+              <h3>Not ready for a review yet?</h3>
+              <p>
+                Start with the free 30-Day Post Plan: 30 post openers to pick from, so
+                Sunday night is not another blank screen.
+              </p>
+              <a className="gc-plan-btn" href={PLAN_URL} target="_blank" rel="noopener noreferrer">
+                Get the free 30-Day Post Plan
+              </a>
+            </div>
+          )}
         </div>
       </section>
     </>
