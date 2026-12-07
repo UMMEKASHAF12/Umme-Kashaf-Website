@@ -1,8 +1,8 @@
 import React, { memo } from "react";
 
 const CALENDLY = "https://calendly.com/ummekashafofficial/new-meeting";
-const WHOP_START_URL = "https://whop.com/presence-pro-6b66/presence-start";
-const WHOP_PRO_URL = "https://whop.com/presence-pro-6b66/presence-pro-60-days";
+const WHOP_START_URL = "https://whop.com/checkout/plan_dY6neovjHhmAP";
+const WHOP_PRO_URL = "https://whop.com/checkout/plan_5Mg0SqNa9u9uI";
 
 const startFeatures = [
   "New premium banner built around one clear promise",
