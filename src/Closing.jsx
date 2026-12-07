@@ -1,8 +1,8 @@
 import React, { memo } from "react";
 
 // Apne Whop checkout links yahan paste karein
-const WHOP_PRO_URL = "https://whop.com/presence-pro-6b66/presence-pro-60-days";
-const WHOP_START_URL = "https://whop.com/presence-pro-6b66/presence-start";
+const WHOP_PRO_URL = "https://whop.com/checkout/plan_5Mg0SqNa9u9uI";
+const WHOP_START_URL = "https://whop.com/checkout/plan_dY6neovjHhmAP";
 
 export default memo(function ClosingSection() {
   const handleGapCheck = (e) => {
