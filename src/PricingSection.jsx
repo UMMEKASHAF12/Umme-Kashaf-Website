@@ -320,10 +320,10 @@ export default memo(function PricingSection() {
                   rel="noopener noreferrer"
                   style={{ display: "block", marginTop: 10, textAlign: "center", fontSize: "0.88rem", fontWeight: 600, textDecoration: "underline", textUnderlineOffset: 3, color: "inherit" }}
                 >
-                  Or pay in 2 parts: $99.50 now, $99.50 in 3 days
+                  Or split it: $99.50 today + $99.50 in 3 days
                 </a>
                 <p className="payment-terms">
-                  From a short intake form. Delivered in 2 days after I get your details. 3 revision rounds.
+                  Delivered within 2 days of your intake form. 3 revision rounds included.
                 </p>
               </div>
             </div>
@@ -367,10 +367,10 @@ export default memo(function PricingSection() {
                   rel="noopener noreferrer"
                   style={{ display: "block", marginTop: 10, textAlign: "center", fontSize: "0.88rem", fontWeight: 600, textDecoration: "underline", textUnderlineOffset: 3, color: "inherit" }}
                 >
-                  Or pay in 2 parts: $299.50 now, $299.50 on day 40
+                  Or split it: $299.50 today + $299.50 on day 40
                 </a>
                 <p className="payment-terms">
-                  Pay in full, or 50% to start and 50% on day 40.
+                  Secure checkout through Whop.
                 </p>
               </div>
             </div>
