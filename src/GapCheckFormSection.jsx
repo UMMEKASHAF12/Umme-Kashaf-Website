@@ -323,22 +323,6 @@ export default memo(function GapCheckFormSection() {
             where it quietly loses people.
           </p>
 
-          <div className="gc-leaks">
-            <p className="gc-leaks-title">Where profiles often lose people</p>
-            <ul>
-              <li>The banner shows how it looks, not who you help</li>
-              <li>The headline reads like a line from a CV</li>
-              <li>The About starts with you, not with the reader's problem</li>
-              <li>The Featured section has no proof</li>
-              <li>Nothing tells a visitor what to do next</li>
-            </ul>
-            <p className="gc-leaks-close">
-              I will tell you which of these costs you the most, and the 2 quick fixes
-              to start with. The hard part is not the fix. It is seeing your profile for
-              the first time the way a stranger sees it.
-            </p>
-          </div>
-
           <div className="gc-form-box">
             {!submitted ? (
               <form onSubmit={handleSubmit}>
