@@ -3,6 +3,8 @@ import React, { memo } from "react";
 const CALENDLY = "https://calendly.com/ummekashafofficial/new-meeting";
 const WHOP_START_URL = "https://whop.com/checkout/plan_dY6neovjHhmAP";
 const WHOP_PRO_URL = "https://whop.com/checkout/plan_5Mg0SqNa9u9uI";
+const WHOP_START_SPLIT_URL = "https://whop.com/checkout/plan_YGVUPLbXSS9EY";
+const WHOP_PRO_SPLIT_URL = "https://whop.com/checkout/plan_rShCcXa5SJ9FH";
 
 const startFeatures = [
   "New premium banner built around one clear promise",
@@ -312,6 +314,14 @@ export default memo(function PricingSection() {
                 >
                   Get Presence Start, $199 →
                 </a>
+                <a
+                  href={WHOP_START_SPLIT_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ display: "block", marginTop: 10, textAlign: "center", fontSize: "0.88rem", fontWeight: 600, textDecoration: "underline", textUnderlineOffset: 3, color: "inherit" }}
+                >
+                  Or pay in 2 parts: $99.50 now, $99.50 in 3 days
+                </a>
                 <p className="payment-terms">
                   From a short intake form. Delivered in 2 days after I get your details. 3 revision rounds.
                 </p>
@@ -351,8 +361,16 @@ export default memo(function PricingSection() {
                 >
                   Start Presence Pro, $599 →
                 </a>
+                <a
+                  href={WHOP_PRO_SPLIT_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ display: "block", marginTop: 10, textAlign: "center", fontSize: "0.88rem", fontWeight: 600, textDecoration: "underline", textUnderlineOffset: 3, color: "inherit" }}
+                >
+                  Or pay in 2 parts: $299.50 now, $299.50 on day 40
+                </a>
                 <p className="payment-terms">
-                  50% to start, 50% on day 30.
+                  Pay in full, or 50% to start and 50% on day 40.
                 </p>
               </div>
             </div>
