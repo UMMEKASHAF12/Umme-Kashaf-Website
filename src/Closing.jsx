@@ -1,8 +1,8 @@
 import React, { memo } from "react";
 
 // Apne Whop checkout links yahan paste karein
-const WHOP_PRO_URL = "https://whop.com/";
-const WHOP_START_URL = "https://whop.com/";
+const WHOP_PRO_URL = "https://whop.com/presence-pro-6b66/presence-pro-60-days";
+const WHOP_START_URL = "https://whop.com/presence-pro-6b66/presence-start";
 
 export default memo(function ClosingSection() {
   const handleGapCheck = (e) => {
@@ -223,7 +223,7 @@ export default memo(function ClosingSection() {
               rel="noopener noreferrer"
               className="closing-btn-secondary"
             >
-              Start with Presence Start, $150
+              Start with Presence Start, $199
             </a>
           </div>
 
