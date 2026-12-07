@@ -1,7 +1,7 @@
 import React, { useState, memo } from "react";
 
 // Apna Google Apps Script Web App URL yahan paste karein
-const SCRIPT_URL = "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL";
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbynY-x3ht8zVYZy3uJ43LHUnFBihoxo3lWBvncBwzlbauALFN1dG6gjmHnPXF9O19lV/exec";
 
 // Public link to the free 30-Day Post Plan. Leave empty to hide the button.
 const PLAN_URL = "";
