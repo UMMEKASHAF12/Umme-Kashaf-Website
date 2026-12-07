@@ -3,6 +3,8 @@ import React, { memo } from "react";
 // Apne Whop checkout links yahan paste karein
 const WHOP_PRO_URL = "https://whop.com/checkout/plan_5Mg0SqNa9u9uI";
 const WHOP_START_URL = "https://whop.com/checkout/plan_dY6neovjHhmAP";
+const WHOP_START_SPLIT_URL = "https://whop.com/checkout/plan_YGVUPLbXSS9EY";
+const WHOP_PRO_SPLIT_URL = "https://whop.com/checkout/plan_rShCcXa5SJ9FH";
 
 export default memo(function ClosingSection() {
   const handleGapCheck = (e) => {
@@ -226,6 +228,17 @@ export default memo(function ClosingSection() {
               Start with Presence Start, $199
             </a>
           </div>
+
+          <span className="closing-offer-line">
+            Prefer to split it? Pay 50% now and 50% later:{" "}
+            <a href={WHOP_PRO_SPLIT_URL} target="_blank" rel="noopener noreferrer" style={{ color: "inherit", textDecoration: "underline", textUnderlineOffset: 3, fontWeight: 600 }}>
+              Presence Pro (day 40)
+            </a>
+            {" · "}
+            <a href={WHOP_START_SPLIT_URL} target="_blank" rel="noopener noreferrer" style={{ color: "inherit", textDecoration: "underline", textUnderlineOffset: 3, fontWeight: 600 }}>
+              Presence Start (3 days)
+            </a>
+          </span>
 
           <span className="closing-offer-line">
             December offer, until 31 December.
